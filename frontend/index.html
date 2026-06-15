@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>代码语义搜索</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🔍 代码语义搜索</h1>
+    <p class="subtitle">输入自然语言描述，找到语义相关的代码片段</p>
+  </header>
+
+  <main>
+    <section class="search-section">
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" placeholder="例如：用 Python 读 CSV 文件" autocomplete="off" />
+        <input type="text" id="keywordsInput" placeholder="关键词过滤（如 read_csv）" autocomplete="off" />
+        <select id="langFilter">
+          <option value="">全部语言</option>
+        </select>
+        <button type="submit">搜索</button>
+      </form>
+    </section>
+
+    <section class="upload-section">
+      <details>
+        <summary>📤 上传代码片段</summary>
+        <form id="uploadForm" class="upload-form">
+          <div class="form-row">
+            <input type="text" id="uploadTitle" placeholder="标题（可选）" />
+          </div>
+          <div class="form-row">
+            <select id="uploadLang">
+              <option value="">自动检测</option>
+              <option value="python">Python</option>
+              <option value="javascript">JavaScript</option>
+              <option value="typescript">TypeScript</option>
+              <option value="java">Java</option>
+              <option value="go">Go</option>
+              <option value="rust">Rust</option>
+              <option value="c">C</option>
+              <option value="cpp">C++</option>
+              <option value="csharp">C#</option>
+              <option value="ruby">Ruby</option>
+              <option value="php">PHP</option>
+              <option value="swift">Swift</option>
+              <option value="kotlin">Kotlin</option>
+              <option value="sql">SQL</option>
+              <option value="shell">Shell</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <textarea id="uploadCode" placeholder="粘贴代码片段..." rows="8" required></textarea>
+          </div>
+          <div class="form-row">
+            <input type="text" id="uploadDesc" placeholder="描述（可选，帮助语义匹配）" />
+          </div>
+          <button type="submit">上传</button>
+        </form>
+      </details>
+    </section>
+
+    <section id="resultsSection" class="results-section" style="display:none;">
+      <div class="results-header">
+        <span id="resultsCount"></span>
+      </div>
+      <div id="resultsList" class="results-list"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+
+    <div id="modal" class="modal" style="display:none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <span id="modalTitle" class="modal-title"></span>
+          <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div id="modalBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <div id="statusBar" class="status-bar"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
